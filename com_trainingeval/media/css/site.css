@@ -1,0 +1,55 @@
+/**
+ * com_trainingeval — أنماط واجهة الموقع.
+ * هذا الملف أساس المرحلة الأولى؛ ستُوسَّع القواعد مع بناء الشاشات،
+ * مع مراعاة RTL عبر خصائص منطقية (padding-inline، margin-inline...).
+ */
+
+.com-trainingeval {
+	direction: rtl;
+	text-align: right;
+}
+
+.com-trainingeval__card {
+	border: 1px solid #e3e5ea;
+	border-radius: 8px;
+	padding: 1rem;
+	margin-block-end: 1rem;
+	background: #fff;
+}
+
+.com-trainingeval__badge {
+	display: inline-block;
+	padding: .15rem .6rem;
+	border-radius: 999px;
+	font-size: .8rem;
+	font-weight: 600;
+}
+
+.com-trainingeval__badge--approved,
+.com-trainingeval__badge--passed {
+	background: #e7f6ec;
+	color: #147d46;
+}
+
+.com-trainingeval__badge--pending {
+	background: #fff7e0;
+	color: #8a6d1a;
+}
+
+.com-trainingeval__badge--withdrawn,
+.com-trainingeval__badge--failed {
+	background: #fdecec;
+	color: #a43030;
+}
+
+.com-trainingeval__progress {
+	background: #e9ecef;
+	border-radius: 999px;
+	height: 10px;
+	overflow: hidden;
+}
+
+.com-trainingeval__progress-bar {
+	background: #2a69b8;
+	height: 100%;
+}

@@ -1,0 +1,24 @@
+/**
+ * com_trainingeval — أنماط لوحة الإدارة.
+ * قواعد أولية فقط؛ ستفصل قواعد RTL الخاصة عند تحسين الواجهة.
+ */
+
+.te-admin__summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 1rem;
+	margin-block-end: 1.5rem;
+}
+
+.te-admin__summary-card {
+	background: #fff;
+	border: 1px solid #dfe3e8;
+	border-radius: 8px;
+	padding: 1rem;
+	text-align: center;
+}
+
+.te-admin__summary-card strong {
+	display: block;
+	font-size: 1.6rem;
+}

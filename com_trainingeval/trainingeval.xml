@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+
+	<name>COM_TRAININGEVAL</name>
+	<author>Modar Project</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Graduation Project</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>0.1.0</version>
+	<description>COM_TRAININGEVAL_XML_DESCRIPTION</description>
+
+	<!-- تحديد اسم العنصر صراحة: com_trainingeval -->
+	<element>com_trainingeval</element>
+
+	<!-- namespace واحد يولّد تلقائياً:
+	     Modar\Component\Trainingeval\Administrator → admin/src
+	     Modar\Component\Trainingeval\Site          → site/src -->
+	<namespace path="src">Modar\Component\Trainingeval</namespace>
+
+	<scriptfile>script.php</scriptfile>
+
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+
+	<!-- جزء الموقع (الواجهة الأمامية) -->
+	<files folder="site">
+		<folder>services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+	</files>
+
+	<!-- ملفات الوسائط → media/com_trainingeval -->
+	<media folder="media" destination="com_trainingeval">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+
+	<!-- جزء الإدارة (لوحة التحكم) -->
+	<administration>
+		<menu view="dashboard">COM_TRAININGEVAL_MENU_MAIN</menu>
+		<submenu>
+			<menu view="dashboard">COM_TRAININGEVAL_MENU_DASHBOARD</menu>
+			<menu view="packages">COM_TRAININGEVAL_MENU_PACKAGES</menu>
+			<menu view="courses">COM_TRAININGEVAL_MENU_COURSES</menu>
+			<menu view="questions">COM_TRAININGEVAL_MENU_QUESTIONS</menu>
+			<menu view="exams">COM_TRAININGEVAL_MENU_EXAMS</menu>
+			<menu view="reports">COM_TRAININGEVAL_MENU_REPORTS</menu>
+			<menu view="notifications">COM_TRAININGEVAL_MENU_NOTIFICATIONS</menu>
+		</submenu>
+		<files folder="admin">
+			<folder>forms</folder>
+			<folder>language</folder>
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+		</files>
+	</administration>
+
+</extension>
