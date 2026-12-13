@@ -1,0 +1,11 @@
+# Build artifact — generated locally by build/build-zip.php
+com_trainingeval.zip
+
+# OS junk
+Thumbs.db
+Desktop.ini
+
+# IDE / editor
+.vscode/
+.idea/
+*.sublime-workspace
