@@ -1,15 +1,15 @@
 <?php
 /**
- * build-zip.php — بناء حزمة تثبيت com_trainingeval.zip بشكل قياسي
+ * build-zip.php — بيجمع ملفات المكوّن بملف zip جاهز للتنصيب
  *
- * لماذا هذا السكربت؟ أداة Compress-Archive في PowerShell 5.1 تكتب أسماء
- * الإدخالات داخل ملف zip بفواصل "\" بدل "/"، فيفشل استخراجها لدى Joomla.
- * مكتبة ZipArchive في PHP تكتب الإدخالات بالفواصل القياسية "/" دائماً.
+ * ليش سكربت PHP ومش زر الضغط العادي بويندوز؟
+ * أداة Compress-Archive بالباورشل القديمة (5.1) بتكتب أسماء الملفات
+ * جوا الـ zip بشرطة مائلة "\" بدل "/"، وJoomla بيفشل يفك الضغط.
+ * ZipArchive بتاع PHP بتكتبها بالفاصل القياسي "/" دايماً.
  *
- * الاستخدام:
+ * طريقة الاستخدام:
+ *   php build-zip.php                            (افتراضي من مجلد build)
  *   php build-zip.php [مجلد المصدر] [ملف الإخراج]
- * الافتراضي:
- *   php build-zip.php  (يعمل من مجلد build داخل جذر المشروع)
  */
 
 $base   = isset($argv[1]) ? rtrim($argv[1], '/\\') : dirname(__DIR__) . '/com_trainingeval';

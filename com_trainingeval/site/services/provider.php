@@ -1,7 +1,8 @@
 <?php
 /**
- * حاوية الخدمات لجزء الموقع (site) من com_trainingeval.
- * تسجّل مصانع MVC و Dispatcher و Router للروابط الودّية (SEF).
+ * حاوية الخدمات لقسم الموقع (site) تبع com_trainingeval.
+ * نفس فكرة ملف الإدارة تقريباً، بس منضيف كمان Router
+ * عشان الروابط الودّية (SEF) بالواجهة الأمامية.
  */
 
 defined('_JEXEC') or die;

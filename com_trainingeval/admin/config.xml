@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- إعدادات المكوّن: تظهر تلقائياً في System → com_trainingeval Options -->
+<!-- إعدادات المكوّن: بتنفتح لحالها من System → com_trainingeval Options
+     (أي مكوّن عنده config.xml بيعطيه صفحة إعدادات بدون ما نكتب سطر واحد) -->
 <config>
 	<fields name="params">
 		<fieldset name="basic" label="COM_TRAININGEVAL_CONFIG_BASIC_LABEL">

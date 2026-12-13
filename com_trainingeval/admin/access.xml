@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- تعريف صلاحيات ACL للمكوّن: تُفحص هذه الصلاحيات في طبقة الـ Controller
-     على السيرفر ولا تعتمد الواجهة أبداً. -->
+<!-- تعريف صلاحيات ACL تبع المكوّن.
+     انتبه: هون بس منعرّف الصلاحيات (عشان تطلع بشاشة الإعدادات)،
+     الفحص الحقيقي بيصير بالكود داخل Controller على السيرفر،
+     يعني إخفاء الزر بالواجهة لحاله ما بحمي شي. -->
 <access component="com_trainingeval">
 	<section name="component">
 		<action name="core.admin" title="JACTION_ADMIN" description="JACTION_ADMIN_COMPONENT_DESC"/>

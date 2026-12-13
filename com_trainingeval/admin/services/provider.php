@@ -1,7 +1,8 @@
 <?php
 /**
- * حاوية الخدمات لجزء الإدارة (administrator) من com_trainingeval.
- * تسجّل مصانع MVC و Dispatcher وفق نمط Joomla 4/5.
+ * حاوية الخدمات لقسم الإدارة (administrator) تبع com_trainingeval.
+ * هون بمنسجل مصانع MVC و Dispatcher عشان جوملا تعرف تشغل الكلاسات،
+ * وهاد هو النمط يلي جوملا 4/5 بتحبه.
  */
 
 defined('_JEXEC') or die;

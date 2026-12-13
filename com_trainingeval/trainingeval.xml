@@ -2,17 +2,17 @@
 <extension type="component" method="upgrade">
 
 	<name>COM_TRAININGEVAL</name>
-	<author>Modar Project</author>
+	<author>Ghaith Hasan</author>
 	<creationDate>2026-12</creationDate>
-	<copyright>(C) 2026 Graduation Project</copyright>
+	<copyright>(C) 2026 Ghaith Hasan — Graduation Project</copyright>
 	<license>GNU General Public License version 2 or later</license>
 	<version>0.1.0</version>
 	<description>COM_TRAININGEVAL_XML_DESCRIPTION</description>
 
-	<!-- تحديد اسم العنصر صراحة: com_trainingeval -->
+	<!-- منحط اسم العنصر صراحةً: com_trainingeval -->
 	<element>com_trainingeval</element>
 
-	<!-- namespace واحد يولّد تلقائياً:
+	<!-- سطر واحد بس، وبينولد منو بادئتين تلقائياً:
 	     Modar\Component\Trainingeval\Administrator → admin/src
 	     Modar\Component\Trainingeval\Site          → site/src -->
 	<namespace path="src">Modar\Component\Trainingeval</namespace>
@@ -30,7 +30,7 @@
 		</sql>
 	</uninstall>
 
-	<!-- جزء الموقع (الواجهة الأمامية) -->
+	<!-- ملفات الموقع (الواجهة يلي بيشوفها الطالب) -->
 	<files folder="site">
 		<folder>services</folder>
 		<folder>src</folder>
@@ -38,13 +38,13 @@
 		<folder>language</folder>
 	</files>
 
-	<!-- ملفات الوسائط → media/com_trainingeval -->
+	<!-- ملفات الـ css والـ js → بينسخوا على media/com_trainingeval -->
 	<media folder="media" destination="com_trainingeval">
 		<folder>css</folder>
 		<folder>js</folder>
 	</media>
 
-	<!-- جزء الإدارة (لوحة التحكم) -->
+	<!-- قسم الإدارة (لوحة التحكم) -->
 	<administration>
 		<menu view="dashboard">COM_TRAININGEVAL_MENU_MAIN</menu>
 		<submenu>

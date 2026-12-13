@@ -3,10 +3,13 @@
  * @package     TrainingEval
  * @subpackage  Installer
  *
- * سكربت تثبيت com_trainingeval:
- * - ينشئ مجموعتي المستخدمين "Instructor" و "Student" تحت مجموعة Registered.
- * - يخزّن معرّف المجموعتين في إعدادات المكوّن حتى تبقى فحوصات ACL صحيحة
- *   حتى لو غُيّر اسم المجموعة لاحقاً.
+ * سكربت التنصيب تبع com_trainingeval
+ *
+ * شغلنا هون ببساطة:
+ * - بمنعمل مجموعتي Instructor و Student تحت مجموعة Registered
+ * - بمنخزن رقم المجموعتين (id) بإعدادات المكوّن مش بالأسماء،
+ *   لأن المدير بيقدر يغير اسم المجموعة من لوحة جوملا، والرقم بضل ثابت،
+ *   هيك فحوصات الصلاحيات ما بتنكسر أبداً.
  */
 
 defined('_JEXEC') or die;
@@ -18,7 +21,8 @@ use Joomla\CMS\Table\Usergroup;
 class Com_TrainingevalInstallerScript
 {
 	/**
-	 * المجموعات المطلوب إنشاؤها: مفتاح الإعداد => عنوان المجموعة.
+	 * المجموعات يلي منحتاجها:
+	 * المفتاح = اسم الإعداد يلي منخزن فيه الرقم، والقيمة = اسم المجموعة
 	 */
 	private const GROUPS = [
 		'instructor_group_id' => 'Instructor',
@@ -26,7 +30,8 @@ class Com_TrainingevalInstallerScript
 	];
 
 	/**
-	 * يُنفّذ بعد التثبيت أو التحديث.
+	 * بتشتغل بعد ما التنصيت يخلص (يعني الجداول انعملت والملفات اننسخة)
+	 * هيك منكون متأكدين إن البيئة جاهزة وما في شي ناقص.
 	 */
 	public function postflight($type, $parent): void
 	{
@@ -34,7 +39,7 @@ class Com_TrainingevalInstallerScript
 	}
 
 	/**
-	 * إنشاء المجموعات إن لم تكن موجودة وتخزين معرّفاتها بإعدادات المكوّن.
+	 * بمنعمل المجموعات إذا مش موجودة من قبل، وبمنخزن أرقامها بالإعدادات.
 	 */
 	private function ensureUserGroups(): void
 	{
@@ -63,7 +68,8 @@ class Com_TrainingevalInstallerScript
 	}
 
 	/**
-	 * البحث عن مجموعة مستخدمين بعنوانها، وإرجاع 0 إن لم توجد.
+	 * بندور على المجموعة بالاسم وبترجعلنا رقمها (id)،
+	 * وإذا مش موجودة بترجع 0.
 	 */
 	private function findGroupId(string $title): int
 	{
@@ -79,9 +85,11 @@ class Com_TrainingevalInstallerScript
 	}
 
 	/**
-	 * إنشاء مجموعة جديدة تحت المجموعة الأم.
-	 * store() في جدول Joomla يعيد بناء شجرة lft/rgt تلقائياً بعد الحفظ،
-	 * لذا يكفي تعيين title و parent_id فقط.
+	 * بعمل مجموعة جديدة تحت المجموعة الأم.
+	 *
+	 * ملاحظة وقفت معنا بالشغل: ما في setLocation بهالنسخة من Joomla،
+	 * يكفي منحط title و parent_id ومنعمل store، وstore لحالها
+	 * بتعدل شجرة lft/rgt بعد الحفظ.
 	 */
 	private function createGroup(string $title, int $parentId): int
 	{
@@ -98,8 +106,9 @@ class Com_TrainingevalInstallerScript
 	}
 
 	/**
-	 * حفظ معرّفات المجموعات في معاملات المكوّن (table #__extensions.params)
-	 * دون الكتابة فوق أي قيمة محفوظة مسبقاً.
+	 * منحفظ أرقام المجموعات بـ params تبع المكوّن
+	 * (العمود params بجدول #__extensions بصيغة JSON).
+	 * منتعاقب ما منكتب فوق قيمة موجودة من قبل، ومنسيبها متل ما هي.
 	 */
 	private function saveGroupIds(array $groupIds): void
 	{
