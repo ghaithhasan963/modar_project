@@ -10,6 +10,7 @@
 		<action name="core.create" title="JACTION_CREATE" description="JACTION_CREATE_COMPONENT_DESC"/>
 		<action name="core.delete" title="JACTION_DELETE" description="JACTION_DELETE_COMPONENT_DESC"/>
 		<action name="core.edit" title="JACTION_EDIT" description="JACTION_EDIT_COMPONENT_DESC"/>
+		<action name="core.edit.own" title="JACTION_EDITOWN" description="JACTION_EDITOWN_COMPONENT_DESC"/>
 		<action name="core.edit.state" title="JACTION_EDITSTATE" description="JACTION_EDITSTATE_COMPONENT_DESC"/>
 		<action name="trainingeval.grade" title="COM_TRAININGEVAL_ACTION_GRADE" description="COM_TRAININGEVAL_ACTION_GRADE_DESC"/>
 		<action name="trainingeval.reports" title="COM_TRAININGEVAL_ACTION_REPORTS" description="COM_TRAININGEVAL_ACTION_REPORTS_DESC"/>
@@ -17,6 +18,7 @@
 	<section name="course">
 		<action name="core.delete" title="JACTION_DELETE" description="COM_TRAININGEVAL_ACTION_DELETE_ITEM_DESC"/>
 		<action name="core.edit" title="JACTION_EDIT" description="COM_TRAININGEVAL_ACTION_EDIT_ITEM_DESC"/>
+		<action name="core.edit.own" title="JACTION_EDITOWN" description="COM_TRAININGEVAL_ACTION_EDITOWN_ITEM_DESC"/>
 		<action name="core.edit.state" title="JACTION_EDITSTATE" description="COM_TRAININGEVAL_ACTION_EDITSTATE_ITEM_DESC"/>
 	</section>
 	<section name="exam">

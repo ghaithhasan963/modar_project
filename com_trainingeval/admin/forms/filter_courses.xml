@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	فلاتر قائمة المقررات.
+
+	كيف بيوصلك الفلتر للاستعلام؟ ListModel بيقرا الطلب filter[search]
+	(يعني الحقل اسمه search جوا مجموعة filter) وبيحطه بحالة الموديل
+	باسم filter.search، والموديل عندنا بيقرا من الحالة بيركب الاستعلام.
+	يعني اسم الحقل هون لازم يطابق اسم الفلتر بالموديل — غيّر واحد لازم تغير التاني.
+
+	ملاحظة: type="status" حقل جاهز من جوملا بيطلع قائمة الحالات
+	القياسية (منشور/غير منشور/مؤرشف/مهمل) بدون ما نكتب الخيارات لحالنا.
+-->
+<form>
+	<fields name="filter">
+		<field
+			name="search"
+			type="text"
+			label="COM_TRAININGEVAL_COURSES_FILTER_SEARCH_LABEL"
+			description="COM_TRAININGEVAL_COURSES_FILTER_SEARCH_DESC"
+			hint="JSEARCH_FILTER"
+		/>
+
+		<field
+			name="state"
+			type="status"
+			label="JOPTION_SELECT_PUBLISHED"
+			description="JOPTION_SELECT_PUBLISHED_DESC"
+			onchange="this.form.submit();"
+		/>
+
+		<field
+			name="instructor_id"
+			type="sql"
+			label="COM_TRAININGEVAL_COURSES_FILTER_INSTRUCTOR_LABEL"
+			description="COM_TRAININGEVAL_COURSES_FILTER_INSTRUCTOR_DESC"
+			onchange="this.form.submit();"
+			query="SELECT id AS value, name AS instructor_name FROM #__users ORDER BY name"
+			key_field="value"
+			value_field="instructor_name"
+		>
+			<option value="">COM_TRAININGEVAL_COURSES_FILTER_SELECT_INSTRUCTOR</option>
+		</field>
+	</fields>
+
+	<fields name="list">
+		<field
+			name="limit"
+			type="limitbox"
+			label="COM_TRAININGEVAL_COURSES_LIST_LIMIT"
+			description="COM_TRAININGEVAL_COURSES_LIST_LIMIT_DESC"
+			class="form-select"
+			default="25"
+			onchange="this.form.submit();"
+		/>
+	</fields>
+</form>
