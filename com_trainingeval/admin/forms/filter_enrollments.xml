@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	فلاتر قائمة التسجيلات: بحث باسم الطالب، فلتر مقرر، فلتر حالة.
+	أسماء الحقول لازم تطابق أسماء الفلاتر بـ EnrollmentsModel بالحرف.
+-->
+<form>
+	<fields name="filter">
+		<field
+			name="search"
+			type="text"
+			label="COM_TRAININGEVAL_ENROLLMENTS_FILTER_SEARCH_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENTS_FILTER_SEARCH_DESC"
+			hint="JSEARCH_FILTER"
+		/>
+
+		<field
+			name="course_id"
+			type="sql"
+			label="COM_TRAININGEVAL_ENROLLMENTS_FILTER_COURSE_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENTS_FILTER_COURSE_DESC"
+			onchange="this.form.submit();"
+			query="SELECT id AS value, title AS course_title FROM #__trainingeval_courses ORDER BY title"
+			key_field="value"
+			value_field="course_title"
+		>
+			<option value="">COM_TRAININGEVAL_ENROLLMENTS_FILTER_SELECT_COURSE</option>
+		</field>
+
+		<field
+			name="status"
+			type="list"
+			label="COM_TRAININGEVAL_ENROLLMENTS_FILTER_STATUS_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENTS_FILTER_STATUS_DESC"
+			class="form-select"
+			onchange="this.form.submit();"
+			filter="string"
+		>
+			<option value="">COM_TRAININGEVAL_ENROLLMENTS_FILTER_SELECT_STATUS</option>
+			<option value="pending">COM_TRAININGEVAL_STATUS_PENDING</option>
+			<option value="approved">COM_TRAININGEVAL_STATUS_APPROVED</option>
+			<option value="completed">COM_TRAININGEVAL_STATUS_COMPLETED</option>
+			<option value="withdrawn">COM_TRAININGEVAL_STATUS_WITHDRAWN</option>
+		</field>
+	</fields>
+
+	<fields name="list">
+		<field
+			name="limit"
+			type="limitbox"
+			label="COM_TRAININGEVAL_ENROLLMENTS_LIST_LIMIT"
+			description="COM_TRAININGEVAL_ENROLLMENTS_LIST_LIMIT_DESC"
+			class="form-select"
+			default="25"
+			onchange="this.form.submit();"
+		/>
+	</fields>
+</form>

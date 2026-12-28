@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	نموذج تسجيل طالب في مقرر.
+
+	اختيار المقرر والطالب من قوائم جاهزة (sql) مع خيار فاضي،
+	والفحص الحقيقي (الطالب ضمن مجموعة الطلاب، ممنوع التكرار...) بالجدول.
+	الحالة والدرجة والاعتماد — كلها بحقلين واضحين.
+-->
+<form>
+	<fieldset name="basic" label="COM_TRAININGEVAL_ENROLLMENT_FIELDSET_BASIC">
+
+		<field
+			name="id"
+			type="hidden"
+			filter="integer"
+		/>
+
+		<field
+			name="course_id"
+			type="sql"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_COURSE_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_COURSE_DESC"
+			required="true"
+			filter="integer"
+			query="SELECT id AS value, title AS course_title FROM #__trainingeval_courses WHERE state IN (0, 1) ORDER BY title"
+			key_field="value"
+			value_field="course_title"
+		>
+			<option value="">COM_TRAININGEVAL_ENROLLMENT_SELECT_COURSE</option>
+		</field>
+
+		<field
+			name="user_id"
+			type="sql"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_USER_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_USER_DESC"
+			required="true"
+			filter="integer"
+			query="SELECT id AS value, name AS student_name FROM #__users WHERE block = 0 ORDER BY name"
+			key_field="value"
+			value_field="student_name"
+		>
+			<option value="">COM_TRAININGEVAL_ENROLLMENT_SELECT_STUDENT</option>
+		</field>
+
+		<field
+			name="package_id"
+			type="sql"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_PACKAGE_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_PACKAGE_DESC"
+			filter="integer"
+			query="SELECT id AS value, title AS package_title FROM #__trainingeval_packages WHERE state IN (0, 1) ORDER BY title"
+			key_field="value"
+			value_field="package_title"
+		>
+			<option value="">COM_TRAININGEVAL_ENROLLMENT_SELECT_PACKAGE</option>
+		</field>
+
+		<field
+			name="status"
+			type="list"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_STATUS_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_STATUS_DESC"
+			class="form-select"
+			default="pending"
+			filter="string"
+		>
+			<option value="pending">COM_TRAININGEVAL_STATUS_PENDING</option>
+			<option value="approved">COM_TRAININGEVAL_STATUS_APPROVED</option>
+			<option value="completed">COM_TRAININGEVAL_STATUS_COMPLETED</option>
+			<option value="withdrawn">COM_TRAININGEVAL_STATUS_WITHDRAWN</option>
+		</field>
+
+		<field
+			name="final_grade"
+			type="number"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_GRADE_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_GRADE_DESC"
+			min="0"
+			max="100"
+			step="0.01"
+			filter="float"
+		/>
+	</fieldset>
+
+	<fieldset name="tracking" label="COM_TRAININGEVAL_ENROLLMENT_FIELDSET_TRACKING">
+
+		<field
+			name="requested_at"
+			type="calendar"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_REQUESTED_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_REQUESTED_DESC"
+			translateformat="true"
+			showtime="true"
+			size="22"
+			filter="string"
+		/>
+
+		<field
+			name="approved_by"
+			type="user"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_APPROVED_BY_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_APPROVED_BY_DESC"
+			filter="integer"
+		/>
+
+		<field
+			name="approved_at"
+			type="calendar"
+			label="COM_TRAININGEVAL_ENROLLMENT_FIELD_APPROVED_AT_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_APPROVED_AT_DESC"
+			translateformat="true"
+			showtime="true"
+			size="22"
+			filter="string"
+		/>
+
+		<field
+			name="created"
+			type="calendar"
+			label="JGLOBAL_FIELD_CREATED_LABEL"
+			description="JGLOBAL_FIELD_CREATED_DESC"
+			translateformat="true"
+			showtime="true"
+			size="22"
+			filter="string"
+		/>
+
+		<field
+			name="modified"
+			type="calendar"
+			label="JGLOBAL_FIELD_MODIFIED_LABEL"
+			description="COM_TRAININGEVAL_ENROLLMENT_FIELD_MODIFIED_DESC"
+			class="readonly"
+			readonly="true"
+			translateformat="true"
+			showtime="true"
+			size="22"
+			filter="string"
+		/>
+	</fieldset>
+</form>

@@ -24,10 +24,11 @@ HTMLHelper::_('stylesheet', 'com_trainingeval/admin.css', ['version' => 'auto'])
 
 // الروابط السريعة: view → مفتاح الترجمة (نفس مفاتيح قائمة الإدارة)
 $quickLinks = [
-	'courses'   => 'COM_TRAININGEVAL_MENU_COURSES',
-	'packages'  => 'COM_TRAININGEVAL_MENU_PACKAGES',
-	'questions' => 'COM_TRAININGEVAL_MENU_QUESTIONS',
-	'exams'     => 'COM_TRAININGEVAL_MENU_EXAMS',
+	'courses'     => 'COM_TRAININGEVAL_MENU_COURSES',
+	'packages'    => 'COM_TRAININGEVAL_MENU_PACKAGES',
+	'enrollments' => 'COM_TRAININGEVAL_ENROLLMENTS_TITLE',
+	'questions'   => 'COM_TRAININGEVAL_MENU_QUESTIONS',
+	'exams'       => 'COM_TRAININGEVAL_MENU_EXAMS',
 ];
 ?>
 <div class="card">
