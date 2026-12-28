@@ -36,6 +36,13 @@ class CourseTable extends Table
 	protected $_supportNullValue = true;
 
 	/**
+	 * عمود حالة النشر عندنا اسمه state، وجوملا افتراضياً بتدور على published
+	 * (عمليات النشر Table::publish بتحمّل الاسم من هالمصفوفة).
+	 * بدونو: "Unknown column 'published' in 'field list'".
+	 */
+	protected $_columnAlias = ['published' => 'state'];
+
+	/**
 	 * المُنشئ: بحدد اسم الجدول والمفتاح الأساسي
 	 * نفس التوقيع يلي مركز جوملا مستخدمه بكلاساته (MVCFactory بينادي new CourseTable($db))
 	 */
